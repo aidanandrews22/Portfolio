@@ -56,7 +56,9 @@ export default function BlogPost() {
         if (processedPostMeta.type === "pdf") {
           // For PDF posts, redirect to the PDF URL
           window.open(
-            `https://aidanandrews22.github.io/${processedPostMeta.content}`,
+            processedPostMeta.content.startsWith("http")
+              ? processedPostMeta.content
+              : `https://aidanandrews22.github.io/${processedPostMeta.content}`,
             "_blank",
             "noopener noreferrer",
           );
@@ -153,6 +155,7 @@ export default function BlogPost() {
             {(() => {
               try {
                 return new Date(post.date).toLocaleDateString("en-US", {
+                  timeZone: "UTC",
                   year: "numeric",
                   month: "long",
                   day: "numeric",

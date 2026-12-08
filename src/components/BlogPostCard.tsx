@@ -31,6 +31,7 @@ export default function BlogPostCard({
   const formattedDate = (() => {
     try {
       return new Date(post.date).toLocaleDateString("en-US", {
+        timeZone: "UTC",
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -59,7 +60,9 @@ export default function BlogPostCard({
 
   const tags = getTags();
 
-  const pdfHref = `https://aidanandrews22.github.io/${post.content}`;
+  const pdfHref = post.content.startsWith("http")
+    ? post.content
+    : `https://aidanandrews22.github.io/${post.content}`;
 
   // Render PDF post card
   if (post.type === "pdf") {
