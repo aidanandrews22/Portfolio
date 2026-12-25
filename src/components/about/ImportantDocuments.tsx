@@ -24,16 +24,10 @@ export default function ImportantDocuments() {
         //     lastUpdated: "2025-10",
         //     group: "transcript",
         // },
-        // {
-        //     name: "Aidan_Andrews_Resume.pdf",
-        //     label: "Resume",
-        //     lastUpdated: "2025-10",
-        //     group: "other",
-        // },
         {
-            name: "Aidan_Andrews_Research_Resume.pdf",
+            name: "Aidan_Andrews_Resume.pdf",
             label: "Resume",
-            lastUpdated: "2025-12",
+            lastUpdated: "2026-12",
             group: "other",
         },
         // {
