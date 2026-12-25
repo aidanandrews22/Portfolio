@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import MarkdownRenderer from "../components/MarkdownRenderer";
+import { fetchContent } from "../lib/content";
 
 interface Project {
   id: string;
@@ -22,16 +23,12 @@ export default function ProjectView() {
   useEffect(() => {
     const fetchProject = async () => {
       try {
-        const response = await fetch(
-          `https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/content/projects/${id}.md`,
-        );
+        const response = await fetchContent(`content/projects/${id}.md`);
         if (!response.ok) throw new Error("Project not found");
         const content = await response.text();
 
         // Fetch project metadata
-        const metaResponse = await fetch(
-          "https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/content/projects.json",
-        );
+        const metaResponse = await fetchContent("content/projects.json");
         if (!metaResponse.ok)
           throw new Error("Failed to fetch project metadata");
         const projects = await metaResponse.json();

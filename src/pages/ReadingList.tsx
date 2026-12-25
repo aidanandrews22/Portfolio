@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import FilterDropdown from "../components/FilterDropdown";
+import { fetchContent } from "../lib/content";
 
 interface ReadingListItem {
   id: string;
@@ -26,9 +27,7 @@ export default function ReadingList() {
   }, [searchParams]);
 
   useEffect(() => {
-    fetch(
-      "https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/content/reading_list.json",
-    )
+    fetchContent("content/reading_list.json")
       .then((res) => res.json())
       .then((data) => {
         try {

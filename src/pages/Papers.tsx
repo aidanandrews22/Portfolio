@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import FilterDropdown from "../components/FilterDropdown";
 import PublicationCard from "../components/PapersCard";
 import { BlogPost } from "../components/BlogPostCard";
+import { fetchContent } from "../lib/content";
 
 export default function Papers() {
   const reduceMotion = useReducedMotion();
@@ -23,9 +24,7 @@ export default function Papers() {
   }, [searchParams]);
 
   useEffect(() => {
-    fetch(
-      "https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/content/posts.json",
-    )
+    fetchContent("content/posts.json")
       .then((res) => res.json())
       .then((data) => {
         try {

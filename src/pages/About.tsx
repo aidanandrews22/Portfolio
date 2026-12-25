@@ -19,6 +19,7 @@ import Socials from "../components/about/Socials";
 import ImportantDocuments from "../components/about/ImportantDocuments";
 
 import GitHubChart from "../components/Git";
+import { fetchContent } from "../lib/content";
 const currentProjectIds = [
   "voxed",
   "illini-plan",
@@ -40,9 +41,7 @@ export default function About() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await fetch(
-          "https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/content/projects.json",
-        );
+        const response = await fetchContent("content/projects.json");
         if (!response.ok) throw new Error("Failed to fetch projects");
         const allProjects = await response.json();
         const filteredProjects = allProjects.filter((project: ProjectType) =>
@@ -61,9 +60,7 @@ export default function About() {
 
     const fetchResearch = async () => {
       try {
-        const response = await fetch(
-          "https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/content/research.json",
-        );
+        const response = await fetchContent("content/research.json");
         if (!response.ok) throw new Error("Failed to fetch research");
         const allResearch = await response.json();
         const filteredResearch = allResearch.filter((item: Research) =>

@@ -3,13 +3,14 @@ import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import FilterDropdown from "../components/FilterDropdown";
 import {
-  BOOK_LIBRARY_URL,
+  BOOK_LIBRARY_PATH,
   getBookCategories,
   getBookSections,
   isBookLibrary,
   type BookLibrary,
   // type StatusTone,
 } from "../lib/bookLibrary";
+import { fetchContent } from "../lib/content";
 
 function formatCategory(category: string) {
   return category
@@ -44,7 +45,7 @@ export default function Bookshelf() {
   useEffect(() => {
     let cancelled = false;
 
-    fetch(BOOK_LIBRARY_URL)
+    fetchContent(BOOK_LIBRARY_PATH)
       .then((res) => {
         if (!res.ok) {
           throw new Error(`Failed to fetch book library: ${res.status}`);

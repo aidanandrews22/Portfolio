@@ -1,5 +1,4 @@
-export const BOOK_LIBRARY_URL =
-  "https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/content/book_library.json";
+export const BOOK_LIBRARY_PATH = "content/book_library.json";
 
 export interface RawBook {
   id: number;

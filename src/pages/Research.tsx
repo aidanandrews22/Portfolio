@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect, useMemo } from "react";
 import FilterDropdown from "../components/FilterDropdown";
 import ResearchCard, { type Research } from "../components/ResearchCard";
+import { fetchContent } from "../lib/content";
 
 export default function Research() {
   const [research, setResearch] = useState<Research[]>([]);
@@ -12,9 +13,7 @@ export default function Research() {
   useEffect(() => {
     const fetchResearch = async () => {
       try {
-        const response = await fetch(
-          "https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/content/research.json",
-        );
+        const response = await fetchContent("content/research.json");
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }

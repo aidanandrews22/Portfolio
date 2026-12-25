@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useState, useEffect, useMemo } from "react";
 import FilterDropdown from "../components/FilterDropdown";
 import BlogPostCard, { BlogPost } from "../components/BlogPostCard";
+import { fetchContent } from "../lib/content";
 
 export default function Blog() {
   const reduceMotion = useReducedMotion();
@@ -12,9 +13,7 @@ export default function Blog() {
   const [selectedType, setSelectedType] = useState("");
 
   useEffect(() => {
-    fetch(
-      "https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/content/posts.json",
-    )
+    fetchContent("content/posts.json")
       .then((res) => res.json())
       .then((data) => {
         try {

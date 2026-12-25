@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useState, useEffect, useMemo } from "react";
 import FilterDropdown from "../components/FilterDropdown";
 import ProjectCard, { Project } from "../components/ProjectCard";
+import { fetchContent } from "../lib/content";
 
 export default function Projects() {
   const reduceMotion = useReducedMotion();
@@ -13,9 +14,7 @@ export default function Projects() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await fetch(
-          "https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/content/projects.json",
-        );
+        const response = await fetchContent("content/projects.json");
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }

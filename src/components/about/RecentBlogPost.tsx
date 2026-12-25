@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import BlogPostCard, { BlogPost as BlogPostType } from "../BlogPostCard";
 import PublicationCard from "../PapersCard";
+import { fetchContent } from "../../lib/content";
 
 export default function RecentBlogSection() {
   const [recentPost, setRecentPost] = useState<BlogPostType | null>(null);
@@ -13,9 +14,7 @@ export default function RecentBlogSection() {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const response = await fetch(
-          "https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/content/posts.json",
-        );
+        const response = await fetchContent("content/posts.json");
         if (!response.ok) throw new Error("Failed to fetch blog posts");
         const posts = await response.json();
 

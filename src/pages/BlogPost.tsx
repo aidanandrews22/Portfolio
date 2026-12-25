@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import MarkdownRenderer from "../components/MarkdownRenderer";
+import { fetchContent } from "../lib/content";
 
 interface BlogPost {
   id: string;
@@ -27,9 +28,7 @@ export default function BlogPost() {
     const fetchPost = async () => {
       try {
         // Fetch post metadata first
-        const metaResponse = await fetch(
-          "https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/content/posts.json",
-        );
+        const metaResponse = await fetchContent("content/posts.json");
         if (!metaResponse.ok) throw new Error("Failed to fetch post metadata");
         const posts = await metaResponse.json();
         const postMeta = posts.find((p: BlogPost) => p.id === id);
@@ -67,9 +66,7 @@ export default function BlogPost() {
           return;
         } else {
           // For markdown posts, fetch the content
-          const contentResponse = await fetch(
-            `https://raw.githubusercontent.com/aidanandrews22/aidanandrews22.github.io/main/${processedPostMeta.content}`,
-          );
+          const contentResponse = await fetchContent(processedPostMeta.content);
           if (!contentResponse.ok) throw new Error("Post content not found");
           const content = await contentResponse.text();
           setMarkdownContent(content);
